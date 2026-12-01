@@ -258,6 +258,9 @@
   .top-0 {
     top: 0px;
   }
+  .top-1 {
+    top: var(--spacing);
+  }
   .top-1\/2 {
     top: calc(1 / 2 * 100%);
   }
@@ -290,6 +293,9 @@
   }
   .left-0 {
     left: 0px;
+  }
+  .left-1 {
+    left: var(--spacing);
   }
   .left-1\/2 {
     left: calc(1 / 2 * 100%);
@@ -464,6 +470,9 @@
   .-mt-1 {
     margin-top: calc(var(--spacing) * -1);
   }
+  .mt-0 {
+    margin-top: 0px;
+  }
   .mt-0\.5 {
     margin-top: calc(var(--spacing) * 0.5);
   }
@@ -566,6 +575,9 @@
   .inline-flex {
     display: inline-flex;
   }
+  .table {
+    display: table;
+  }
   .aspect-16\/9 {
     aspect-ratio: 16/9;
   }
@@ -593,6 +605,9 @@
   .size-10 {
     width: calc(var(--spacing) * 10);
     height: calc(var(--spacing) * 10);
+  }
+  .h-0 {
+    height: 0px;
   }
   .h-0\.5 {
     height: calc(var(--spacing) * 0.5);
@@ -665,6 +680,9 @@
   }
   .min-h-10 {
     min-height: calc(var(--spacing) * 10);
+  }
+  .w-3 {
+    width: calc(var(--spacing) * 3);
   }
   .w-3\/5 {
     width: calc(3 / 5 * 100%);
@@ -759,6 +777,9 @@
   .flex-1 {
     flex: 1;
   }
+  .flex-shrink {
+    flex-shrink: 1;
+  }
   .flex-shrink-0 {
     flex-shrink: 0;
   }
@@ -768,12 +789,23 @@
   .basis-\[64px\] {
     flex-basis: 64px;
   }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .-translate-x-1 {
+    --tw-translate-x: calc(var(--spacing) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
   .-translate-x-1\/2 {
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .translate-x-full {
     --tw-translate-x: 100%;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .-translate-y-1 {
+    --tw-translate-y: calc(var(--spacing) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .-translate-y-1\/2 {
@@ -993,8 +1025,38 @@
   .border-primary {
     border-color: var(--color-primary);
   }
+  .border-y-\[\#555\] {
+    border-block-color: #555;
+  }
+  .border-y-\[\#777\] {
+    border-block-color: #777;
+  }
+  .border-y-\[\#paper\] {
+    border-block-color: #paper;
+  }
+  .border-y-black {
+    border-block-color: var(--color-black);
+  }
+  .border-y-black\/80 {
+    border-block-color: color-mix(in srgb, #000000 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-block-color: color-mix(in oklab, var(--color-black) 80%, transparent);
+    }
+  }
   .border-y-footer {
     border-block-color: var(--color-footer);
+  }
+  .border-y-paper {
+    border-block-color: var(--color-paper);
+  }
+  .border-y-secondary {
+    border-block-color: var(--color-secondary);
+  }
+  .border-y-secondary\/80 {
+    border-block-color: color-mix(in srgb, #222222 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-block-color: color-mix(in oklab, var(--color-secondary) 80%, transparent);
+    }
   }
   .border-t-footer {
     border-top-color: var(--color-footer);
@@ -1064,6 +1126,27 @@
   }
   .bg-primary {
     background-color: var(--color-primary);
+  }
+  .bg-secondary {
+    background-color: var(--color-secondary);
+  }
+  .bg-secondary\/30 {
+    background-color: color-mix(in srgb, #222222 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-secondary) 30%, transparent);
+    }
+  }
+  .bg-secondary\/50 {
+    background-color: color-mix(in srgb, #222222 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-secondary) 50%, transparent);
+    }
+  }
+  .bg-secondary\/55 {
+    background-color: color-mix(in srgb, #222222 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-secondary) 55%, transparent);
+    }
   }
   .bg-transparent {
     background-color: transparent;
@@ -1387,6 +1470,9 @@
   .text-blue {
     color: var(--color-blue);
   }
+  .text-footer {
+    color: var(--color-footer);
+  }
   .text-footer\/60 {
     color: color-mix(in srgb, #d7dbdd 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1435,8 +1521,17 @@
     --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
   .transition-all {
     transition-property: all;
@@ -1568,6 +1663,9 @@
   :is(:where(.group\/navbar):is(.pinned) .group-\[\.pinned\]\/navbar\:bg-black) {
     background-color: var(--color-black);
   }
+  :is(:where(.group\/navbar):is(.pinned) .group-\[\.pinned\]\/navbar\:bg-secondary) {
+    background-color: var(--color-secondary);
+  }
   :is(:where(.group\/navbar):is(.pinned) .group-\[\.pinned\]\/navbar\:bg-white) {
     background-color: var(--color-white);
   }
@@ -1580,8 +1678,14 @@
   :is(:where(.group\/navbar):is(.pinned) .group-\[\.pinned\]\/navbar\:text-black) {
     color: var(--color-black);
   }
+  :is(:where(.group\/navbar):is(.pinned) .group-\[\.pinned\]\/navbar\:text-secondary) {
+    color: var(--color-secondary);
+  }
   :is(:where(.group\/body):is(.white-navbar) .group-\[\.white-navbar\]\/body\:bg-black) {
     background-color: var(--color-black);
+  }
+  :is(:where(.group\/body):is(.white-navbar) .group-\[\.white-navbar\]\/body\:bg-secondary) {
+    background-color: var(--color-secondary);
   }
   :is(:where(.group\/body):is(.white-navbar) .group-\[\.white-navbar\]\/body\:bg-white) {
     background-color: var(--color-white);
@@ -1594,6 +1698,9 @@
   }
   :is(:where(.group\/body):is(.white-navbar) .group-\[\.white-navbar\]\/body\:text-black) {
     color: var(--color-black);
+  }
+  :is(:where(.group\/body):is(.white-navbar) .group-\[\.white-navbar\]\/body\:text-secondary) {
+    color: var(--color-secondary);
   }
   :is(:where(.group\/body):is(.white-navbar) .group-\[\.white-navbar\]\/body\:shadow-\[0_2px_16px_rgba\(0\,0\,0\,0\.12\)\]) {
     --tw-shadow: 0 2px 16px var(--tw-shadow-color, rgba(0,0,0,0.12));
@@ -1821,6 +1928,9 @@
     }
     .md\:gap-6 {
       gap: calc(var(--spacing) * 6);
+    }
+    .md\:gap-8 {
+      gap: calc(var(--spacing) * 8);
     }
     .md\:gap-y-8 {
       row-gap: calc(var(--spacing) * 8);
@@ -2935,6 +3045,11 @@ body.splash-loading {
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
 @property --tw-blur {
   syntax: "*";
   inherits: false;
@@ -3008,11 +3123,6 @@ body.splash-loading {
   inherits: false;
   initial-value: 1;
 }
-@property --tw-outline-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
-}
 @keyframes pulse {
   50% {
     opacity: 0.5;
@@ -3074,6 +3184,7 @@ body.splash-loading {
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
       --tw-blur: initial;
       --tw-brightness: initial;
       --tw-contrast: initial;
@@ -3091,7 +3202,6 @@ body.splash-loading {
       --tw-scale-x: 1;
       --tw-scale-y: 1;
       --tw-scale-z: 1;
-      --tw-outline-style: solid;
     }
   }
 }
