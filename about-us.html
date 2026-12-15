@@ -351,7 +351,7 @@
                         </p>
                     </div>
 
-                    <figure class="relative overflow-hidden bg-paper w-full h-auto aspect-2/3 xl:h-[680px]">
+                    <figure class="relative overflow-hidden bg-paper w-full aspect-2/3 h-[50vw] min-h-[360px] max-h-[75vh]">
 
                         <div
                             class="absolute inset-0 flex animate-pulse items-center justify-center bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 bg-[length:200%_100%] z-10">
@@ -362,6 +362,7 @@
                             class="h-full w-full object-cover object-center opacity-0 transition-opacity duration-500 ease-out aspect-[inherit]"
                             onload="this.classList.remove('opacity-0'); this.previousElementSibling?.remove();">
 
+                            
                     </figure>
 
                 </section>
@@ -382,16 +383,27 @@
                 <section class="[&>p:last-child]:mb-0 bg-paper section--padding-y">
                     <div class="container grid grid-cols-1 xl:grid-cols-2 gap-6 xl:gap-12">
                         <div class="relative">
-                            <h2>Get in touch</h2>
-                            <p><strong>General enquiries</strong></p>
-                            <p class="mb-0.5"><a href="tel:+6434775052">03 477 5052</a></p>
-                            <p><a href="mailto:toituosm@dcc.govt.nz">toituosm@dcc.govt.nz</a></p>
+                            <h2 class="text-fg-danger-strong">Get in touch</h2>
+                            <div class="relative border-b border-b-footer">
+                                <p><strong>General enquiries</strong></p>
+                                <p class="mb-0.5"><a href="tel:+6434775052" class="!text-blue font-normal !border-b-blue">03 477 5052</a></p>
+                                <p><a href="mailto:toituosm@dcc.govt.nz" class="text-blue font-normal !border-b-blue">toituosm@dcc.govt.nz</a></p>
+                            </div>
 
+                            <div class="relative my-6 md:my-12">
+                                <h3>Work with us</h3>
+                                <p>Interested in working at the museum? View current vacancies on the
+                                    Dunedin City Council website.</p>
+                                <a href="#conservation_stories" class="cta cta-underline link--new-window">
+                                   Current vacancies
+                                </a>
+                            </div>
 
                             <div class="relative w-full aspect-1/1 max-h-[500px] overflow-hidden">
 
                                 <!-- Official Google Place Card (fetches live Google data automatically) -->
-                                <gmp-place-details class="hidden md:block absolute z-10 w-full max-w-[360px] max-h-[360px] overflow-auto radius-[8px] shadow-[0_2px_6px_rgba(0,_0,_0,_0.25)] bottom-6 left-4">
+                                <gmp-place-details
+                                    class="hidden md:block absolute z-10 w-full max-w-[360px] max-h-[360px] overflow-auto radius-[8px] shadow-[0_2px_6px_rgba(0,_0,_0,_0.25)] bottom-6 left-4">
                                     <gmp-place-details-place-request
                                         place="ChIJmYzjjBGsLqgRpq-BQX6RKAM"></gmp-place-details-place-request>
                                     <gmp-place-content-config>
@@ -416,11 +428,11 @@
                         <div class="relative">
 
                             <form id="contact_form" method="get" action="#"
-                                class="w-full group is-loading font-normal space-y-6 max-w-2xl"
+                                class="w-full group is-loading font-normal space-y-6 xl:sticky xl:top-[116px]"
                                 onsubmit="this.querySelector('button[type=submit]').disabled = true; this.querySelector('button[type=submit]').classList.add('opacity-50', 'cursor-not-allowed');this.querySelector('button[type=submit]').classList.remove('cursor-pointer');this.querySelector('button[type=submit]').innerHTML = 'Searching...';">
 
 
-                                <fieldset class="form-field">
+                                <fieldset class="form-field sq-form-question-error">
                                     <label for="visitors" class="form-field--label">Name</label>
                                     <input type="text" id="visitors" class="form-field--input" placeholder="Name"
                                         required />
@@ -473,7 +485,6 @@
                         </div>
 
                     </div>
-
                 </section>
             </article>
         </section>

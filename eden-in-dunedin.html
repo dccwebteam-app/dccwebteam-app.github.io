@@ -336,6 +336,7 @@
 
     <main id="main" class="relative mt-[80px] sm:mt-[100px] print:mt-0 print:pt-0">
 
+        <!-- Toitu pattern -->
         <svg xmlns="http://www.w3.org/2000/svg"
             class="hidden xl:block absolute right-1 top-0 w-sm md:w-md 3xl:w-lg z-1 pointer-events-none select-none"
             viewBox="0 0 223 221.9">
@@ -352,7 +353,7 @@
                         <li><a href="./index.html" class="hover:text-primary transition-colors duration-200 underline">Home</a>
                         </li>
                         <li aria-hidden="true">/</li>
-                        <li id="breadcrumb_collapsed" class="max-md:hidden">
+                        <li id="breadcrumb_collapsed" class="max-md:hidden flex items-center justify-start gap-3">
                             <ol class="flex items-center justify-start gap-3 flex-wrap">
                                 <li>
                                     <a href="./whats-on.html"
@@ -427,11 +428,13 @@
                 class="relative grid grid-cols-1 2xl:group-[.split]/exhibition:grid-cols-2 items-start justify-start gap-8 2xl:gap-16 ">
 
                 <figure class="relative m-0 w-full overflow-hidden bg-paper
-    2xl:group-[:not(.split)]/exhibition:h-[680px]
+    2xl:group-[:not(.split)]/exhibition:h-auto
+    2xl:group-[:not(.split)]/exhibition:min-h-[520px]
+    2xl:group-[:not(.split)]/exhibition:max-h-[800px]
     2xl:group-[.split]/exhibition:aspect-16/12
     max-2xl:aspect-16/12
     2xl:group-[.split]/exhibition:sticky
-    2xl:group-[.split]/exhibition:top-[105px]">
+    2xl:group-[.split]/exhibition:top-[116px]">
 
                     <!-- Image loading placeholder -->
                     <div class="absolute inset-0 flex animate-pulse items-center justify-center
@@ -441,7 +444,7 @@
                     </div>
 
                     <!-- Exhibition image -->
-                    <img src="https://lipsum.app/id/3/1280x854" alt="Sunlit National Park Trail" loading="lazy" class="h-full w-full object-cover object-center opacity-0
+                    <img src="https://lipsum.app/id/3/1280x854" alt="Sunlit National Park Trail" loading="lazy" class="h-full w-full object-contain object-top 2xl:group-[.split]/exhibition:object-cover 2xl:group-[.split]/exhibition:object-center opacity-0
         transition-opacity duration-500 ease-out"
                         onload="this.classList.remove('opacity-0'); this.previousElementSibling?.remove();">
 
@@ -467,8 +470,8 @@
                                 <p>Photographed at Little Valley Road, Alexandra, 2024.</p>
                             </div>
 
-                            <p class="mb-2"><strong>Model</strong> Ngahuia Williams</p>
-                            <p class="mb-0"><strong>Photographer</strong> Derek Henderson</p>
+                            <p class="mb-2 !mt-0 !text-[15px]"><strong>Model</strong> Ngahuia Williams</p>
+                            <p class="mb-0 !mt-0 !text-[15px]"><strong>Photographer</strong> Derek Henderson</p>
                         </figcaption>
                     </template>
                 </figure>
@@ -521,7 +524,7 @@
 
                         <div class="flex flex-col items-start justify-start gap-4">
                             <div class="exhibition__meta">
-                                <span><i class="uil uil-user"></i></span>
+                                <span><i class="uil uil-image"></i></span>
                                 <div>
                                     <strong>Image</strong>
                                     <p>Vinka Lucas evening dress and cape, early 1970s. Lurex fabric, printed chiffon
@@ -554,14 +557,14 @@
                 </div>
         </section>
 
-        <section class="relative py-6 xl:py-12 print:mt-0 print:pt-0 border-t-2 border-t-paper">
+        <section class="relative xl:py-12 print:mt-0 print:pt-0 border-t-2 border-t-paper">
 
             <div class="px-[clamp(24px,3.5vw,64px)] py-5 max-w-[1760px] mx-auto">
 
                 <div class="eyebrow text-black tracking-normal text-lg">Keep Exploring</div>
                 <h2>More exhibitions</h2>
                 <div
-                    class="relative border-y border-y-footer flex flex-col md:flex-row items-end justify-between w-full gap-2 mt-5">
+                    class="relative border-y border-y-footer flex flex-col md:flex-row items-end justify-between w-full gap-2 mt-8">
                     <a href="./exhibitions.html"
                         class="relative group py-6 xl:py-8 text-left w-full md:max-w-lg flex flex-col md:flex-row items-start md:items-end gap-4">
 

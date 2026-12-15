@@ -30,6 +30,28 @@ let portraitRequestId = 0;
 //Breadcrumbs
 const breadcrumbToggle = document.getElementById('breadcrumb_toggle');
 const breadcrumbMiddle = document.getElementById('breadcrumb_collapsed');
+
+
+// Youtube embed
+const dialog = document.querySelector("#video-dialog");
+let ytPlayerInstance = null;
+let ytPlayerReady = false;
+let pendingVideoId = null;
+
+const youtubeApiReady = new Promise((resolve) => {
+    if (window.YT?.Player) {
+        resolve(window.YT);
+        return;
+    }
+
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(script);
+});
+
+
 document.addEventListener("DOMContentLoaded", () => {
     if (rollingCounterElements && rollingCounterElements.length) {
         createRollingCounter("[data-carousel-counter]", 1, "dcc-rolling-digit", "dcc-rolling-digit-track", 20);
@@ -95,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // OPEN MOBILE MENU
     // ==========================================
     const openMobileMenu = () => {
-        
+
         mobileMenu.classList.remove('translate-x-full');
         mobileMenu.setAttribute('aria-hidden', 'false');
         mobileMenu.inert = false;
@@ -289,9 +311,81 @@ document.addEventListener("DOMContentLoaded", () => {
                 expanded ? 'Show all breadcrumbs' : 'Collapse breadcrumbs'
             );
 
+            breadcrumbMiddle.classList.toggle('max-md:hidden', expanded);
+            breadcrumbMiddle.classList.toggle('flex', !expanded);
             breadcrumbToggle.parentElement.remove();
         });
     }
+
+
+    // Youtube popup
+
+    document.querySelectorAll("button[data-video-id]").forEach((button) => {
+        button.addEventListener("click", async () => {
+            const videoId = button.dataset.videoId;
+            if (!videoId) return;
+
+            pendingVideoId = videoId;
+            dialog.showModal();
+
+            const YT = await youtubeApiReady;
+            if (!dialog.open) return;
+
+            if (!ytPlayerInstance) {
+                ytPlayerInstance = new YT.Player("youtube-player", {
+                    videoId,
+                    playerVars: {
+                        autoplay: 1,
+                        playsinline: 1,
+                        rel: 0,
+                        origin: window.location.origin,
+                    },
+                    events: {
+                        onReady: (event) => {
+                            ytPlayerReady = true;
+
+                            event.target
+                                .getIframe()
+                                .classList.add("absolute", "inset-0", "h-full", "w-full");
+
+                            if (dialog.open && pendingVideoId) {
+                                event.target.loadVideoById(pendingVideoId);
+                            } else {
+                                event.target.stopVideo();
+                            }
+                        },
+                    },
+                });
+
+                return;
+            }
+
+            // If the player is still initializing, onReady will load this ID.
+            if (ytPlayerReady) {
+                ytPlayerInstance.loadVideoById(videoId);
+            }
+        });
+    });
+
+    document.querySelector("#close-video")?.addEventListener("click", () => {
+        dialog.close();
+    });
+
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener("close", () => {
+        pendingVideoId = null;
+
+        if (
+            ytPlayerReady &&
+            typeof ytPlayerInstance?.stopVideo === "function"
+        ) {
+            ytPlayerInstance.stopVideo();
+        }
+    });
+
 });
 
 function removeTooltip() {
@@ -339,6 +433,7 @@ function goToSlide(slideIndex) {
 }
 async function getUrlData(url = 'https://example.com') {
     try {
+
         const response = await fetch(url, {
             signal: AbortSignal.timeout(10000)
         });
@@ -396,7 +491,7 @@ async function fetchPortraits(category = undefined) {
             wraapperElement.innerHTML = "";
             if (res?.assets?.length) {
                 res.assets.forEach((portrait) => {
-                    const imgSrc = portrait?.thumbnail?.url ? `${portrait.thumbnail.url}?v=${portrait?.version}` : "https://lipsum.app/random/64x72";
+                    const imgSrc = portrait?.thumbnail?.url ? `${portrait.thumbnail.url}?v=${portrait?.version}` : "https://placehold.co/64x72?text=A";
                     const imgAlt = portrait?.thumbnail?.alt || "Image from Toitu website";
                     // Removed 'is-loading' from the item root so content is visible
                     const html = `<div class="relative group/wall-item">
@@ -413,7 +508,7 @@ async function fetchPortraits(category = undefined) {
                                 class="block w-3/5 h-4 bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 bg-[length:200%_100%] animate-pulse rounded-md"></span>
                         </div>
                     </div>
-                    <a href="./thomas-burns.html"
+                    <a href="${portrait.url}"
                         class="w-full relative flex items-center gap-4 justify-start py-5 hover:bg-paper px-3 group-[.is-loading]/wall-wrapper:opacity-0">
 
                         <figure
